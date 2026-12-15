@@ -6,7 +6,9 @@
 
 Teyvat Codes is a mobile app for Genshin Impact players who want to find new promo codes and keep track of the ones they’ve already used. It’s being built for Android and iOS with React Native, Expo and TypeScript.
 
-**Project status** — The repository currently contains the Expo starter app. The features below are planned for the first release.
+**Project status** — The app displays sample promo codes. You can mark each code as redeemed and undo the mark. Marks reset when you restart the app.
+
+[Learning plan and progress (in Russian)](./LEARNING_PLAN.md)
 
 ### First release
 
@@ -30,7 +32,9 @@ npm start
 
 Teyvat Codes — мобильное приложение для игроков в Genshin Impact. Оно поможет находить новые промокоды и помнить, какие из них вы уже активировали. Приложение разрабатывается для Android и iOS на React Native, Expo и TypeScript.
 
-**Статус проекта** — Сейчас в репозитории лежит стартовый шаблон Expo. Функции ниже запланированы для первой версии.
+**Статус проекта** — Приложение показывает тестовые промокоды. Каждый код можно отметить как активированный и снять отметку. При перезапуске приложения отметки сбрасываются.
+
+[План обучения и прогресс](./LEARNING_PLAN.md)
 
 ### Первая версия
 
