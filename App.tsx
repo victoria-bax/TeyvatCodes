@@ -21,7 +21,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: "#FCFBFF",
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 20,
@@ -33,7 +33,7 @@ const typography = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: "bold",
-    color: "#222238",
+    color: "#282343",
   },
 });
 
