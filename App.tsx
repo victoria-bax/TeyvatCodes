@@ -1,5 +1,7 @@
 import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View } from "react-native";
+import PromoCodeCard from "./src/components/PromoCodeCard";
+import type { PromoCode } from "./src/types/PromoCode";
 
 export default function App() {
   return (
@@ -7,15 +9,11 @@ export default function App() {
       <StatusBar style="auto" />
 
       <Text style={typography.title}>Teyvat Codes</Text>
-
-      <View style={styles.card}>
-        <Text style={typography.code}>TEYVAT-DEMO</Text>
-
-        <View style={styles.row}>
-          <Text style={typography.normal}>60 Primogems</Text>
-          <Text style={typography.label}>Before 31.12.2026</Text>
-        </View>
-      </View>
+      <PromoCodeCard promoCode={firstPromoCode} />
+      <PromoCodeCard promoCode={secondPromoCode} />
+      <PromoCodeCard promoCode={thirdPromoCode} />
+      <PromoCodeCard promoCode={fourthPromoCode} />
+      <PromoCodeCard promoCode={fifthPromoCode} />
     </View>
   );
 }
@@ -29,17 +27,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     gap: 24,
   },
-  card: {
-    width: "100%",
-    backgroundColor: "#F0F0FF",
-    padding: 16,
-    borderRadius: 16,
-    gap: 8,
-  },
-  row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
 });
 
 const typography = StyleSheet.create({
@@ -48,17 +35,31 @@ const typography = StyleSheet.create({
     fontWeight: "bold",
     color: "#222238",
   },
-  code: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#674613",
-  },
-  normal: {
-    fontSize: 16,
-    color: "#222238",
-  },
-  label: {
-    fontSize: 14,
-    color: "#444438",
-  }
 });
+
+const firstPromoCode: PromoCode = {
+  code: "TEYVAT-DEMO",
+  reward: "60 Primogems",
+  expiry: "31.12.2026",
+};
+
+const secondPromoCode: PromoCode = {
+  code: "MORA-DEMO",
+  reward: "10,000 Mora",
+};
+
+const thirdPromoCode: PromoCode = {
+  code: "ONLY-CODE",
+  expiry: "  ",
+};
+
+const fourthPromoCode: PromoCode = {
+  code: "MYSTERY-CODE",
+  expiry: "31.12.2026",
+};
+
+const fifthPromoCode: PromoCode = {
+  code: "TEYVAT-DEMO",
+  reward: "60 Primogems and 10,000 Mora and a special item",
+  expiry: "31.12.2026",
+};
