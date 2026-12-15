@@ -1,20 +1,19 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { PromoCode } from "../types/PromoCode";
-import { useState } from "react";
 
 type PromoCodeCardProps = {
   promoCode: PromoCode;
+  isRedeemed: boolean;
+  onToggleRedeemed: () => void;
 };
 
-export default function PromoCodeCard({ promoCode }: PromoCodeCardProps) {
-  const [isRedeemed, setIsRedeemed] = useState(false);
-
+export default function PromoCodeCard({
+  promoCode,
+  isRedeemed,
+  onToggleRedeemed,
+}: PromoCodeCardProps) {
   const hasReward = Boolean(promoCode.reward?.trim());
   const hasExpiry = Boolean(promoCode.expiry?.trim());
-
-  function handleToggleRedeemed() {
-    setIsRedeemed((prev) => !prev);
-  }
 
   return (
     <View style={styles.card}>
@@ -34,7 +33,7 @@ export default function PromoCodeCard({ promoCode }: PromoCodeCardProps) {
       )}
       {isRedeemed && <Text style={typography.label}>Redeemed!</Text>}
       <Pressable
-        onPress={handleToggleRedeemed}
+        onPress={onToggleRedeemed}
         style={({ pressed }) => [
           styles.button,
           isRedeemed && styles.buttonRedeemed,
@@ -47,7 +46,7 @@ export default function PromoCodeCard({ promoCode }: PromoCodeCardProps) {
             : `Mark ${promoCode.code} as redeemed`
         }
       >
-        <Text style={[typography.button]}>
+        <Text style={typography.button}>
           {isRedeemed ? "Undo" : "Mark as Redeemed"}
         </Text>
       </Pressable>
